@@ -104,6 +104,10 @@
   .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
   .reel{background:#fff;border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);min-height:200px}
   .reel .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important}
+  .reels.has{grid-template-columns:repeat(2,1fr);max-width:820px;margin:0 auto}
+  .reel blockquote>a{display:block;padding:60px 20px;text-align:center;font-weight:700;color:var(--coral)}
+  .rlabel{display:block;padding:12px 18px;border-bottom:2px solid var(--ink);background:var(--butter);font-family:"Bricolage Grotesque";font-weight:800;font-size:18px}
+  .reel:nth-child(2) .rlabel{background:var(--mint)}.reel:nth-child(3) .rlabel{background:var(--pink)}.reel:nth-child(4) .rlabel{background:var(--lilac)}
   .reel.ph{aspect-ratio:9/16;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-weight:500;background:repeating-linear-gradient(45deg,#fff,#fff 14px,#fff4ec 14px,#fff4ec 28px)}
   .reel.ph b{display:block;font-family:"Bricolage Grotesque";font-size:46px;color:var(--ink)}
   .reach{margin-top:44px;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:28px;padding:34px 24px;box-shadow:6px 6px 0 var(--ink)}
@@ -137,7 +141,7 @@
   @media(max-width:880px){
     .pillnav{display:none}
     .about,.brands,.split,.offers,.reels{grid-template-columns:1fr}
-    .reels{max-width:420px;margin:0 auto}
+    .reels,.reels.has{max-width:420px;margin:0 auto;grid-template-columns:1fr}
     .bento,.steps{grid-template-columns:1fr 1fr}
     .blob{max-width:320px;margin:0 auto}
     .float{display:none}
@@ -306,7 +310,10 @@
 <script>
   // ── Portfolio: paste Instagram reel links here, one per line ──
   const REELS = [
-    // "https://www.instagram.com/reel/XXXXXXXXXXX/",
+    { label: "📦 Unboxing",      url: "https://www.instagram.com/reel/DdwU0bhMwW6/" },
+    { label: "💬 Review",        url: "https://www.instagram.com/reel/DbgElwqsijJ/" },
+    { label: "📸 Product shoot", url: "https://www.instagram.com/reel/DQQ449MDPHN/" },
+    { label: "✨ Aesthetic",     url: "https://www.instagram.com/reel/DXEgxaYDOW6/" },
   ];
   // ── Free community: paste your Skool community link here ──
   const COMMUNITY_LINK = "https://www.skool.com/rimshas-content-diary-7971/about";
@@ -314,7 +321,8 @@
   if (COMMUNITY_LINK) { const c = document.getElementById("community-link"); c.href = COMMUNITY_LINK; c.hidden = false; }
   const box = document.getElementById("reels");
   if (REELS.length) {
-    box.innerHTML = REELS.map(u => `<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="${u}" data-instgrm-version="14"><a href="${u}">View on Instagram</a></blockquote></div>`).join("");
+    box.classList.add("has");
+    box.innerHTML = REELS.map(r => `<div class="reel"><span class="rlabel">${r.label}</span><blockquote class="instagram-media" data-instgrm-permalink="${r.url}" data-instgrm-version="14"><a href="${r.url}">View on Instagram</a></blockquote></div>`).join("");
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc);
   } else {
     box.innerHTML = [1,2,3].map(() => `<div class="reel ph"><div><b>🎬</b>Reel coming soon</div></div>`).join("");
