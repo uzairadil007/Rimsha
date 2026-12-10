@@ -67,22 +67,59 @@
   .contact .btn{background:#fff;color:var(--ink)}
   .socials{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
   .socials a{background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500}
+  /* breakdown */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .side{border:2px solid var(--ink);border-radius:30px;padding:38px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;gap:14px;transition:transform .15s,box-shadow .15s}
+  .side:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+  .side h3{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1}
+  .side p{color:#4d3a33;font-size:16px}
+  .side ul{list-style:none;display:grid;gap:6px;font-weight:500;font-size:15px}
+  .side ul li:before{content:"✿ ";color:var(--coral)}
+  .side .go{margin-top:auto;font-weight:700;font-family:"Bricolage Grotesque";font-size:18px}
+  .s-brand{background:var(--butter)}.s-creator{background:var(--pink)}
+  .part{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+  .part:after{content:"";flex:1;border-top:2px dashed var(--ink);opacity:.3}
+  /* creator offers */
+  .offers{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:stretch}
+  .offer{border:2px solid var(--ink);border-radius:30px;padding:34px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+  .offer .tag{align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:13px;background:#fff;margin-bottom:16px}
+  .offer h3{font-size:32px;font-weight:800;line-height:1.05;margin-bottom:10px}
+  .offer>p{color:#4d3a33;margin-bottom:18px}
+  .offer ul{list-style:none;display:grid;gap:8px;margin-bottom:26px;font-size:15px}
+  .offer ul li:before{content:"✓ ";font-weight:800;color:var(--coral)}
+  .offer .btn{margin-top:auto;align-self:flex-start}
+  .o-free{background:var(--mint)}
+  .o-paid{background:#fff}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;flex:1}
+  .opt{border:2px solid var(--ink);border-radius:22px;padding:24px;display:flex;flex-direction:column}
+  .opt:nth-child(1){background:var(--lilac)}.opt:nth-child(2){background:var(--butter)}
+  .opt .e{font-size:30px}
+  .opt h4{font-family:"Bricolage Grotesque";font-size:22px;font-weight:800;margin:8px 0 6px;letter-spacing:-.02em}
+  .opt p{font-size:14px;color:#4d3a33;margin-bottom:18px}
+  .opt .btn{margin-top:auto;padding:11px 20px;font-size:14px}
+  /* portfolio */
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+  .reel{background:#fff;border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);min-height:200px}
+  .reel .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important}
+  .reel.ph{aspect-ratio:9/16;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-weight:500;background:repeating-linear-gradient(45deg,#fff,#fff 14px,#fff4ec 14px,#fff4ec 28px)}
+  .reel.ph b{display:block;font-family:"Bricolage Grotesque";font-size:46px;color:var(--ink)}
   footer{padding:40px 0;text-align:center;color:var(--mute);font-size:14px}
   @media(max-width:880px){
     .pillnav{display:none}
-    .about,.brands{grid-template-columns:1fr}
+    .about,.brands,.split,.offers,.reels{grid-template-columns:1fr}
+    .reels{max-width:420px;margin:0 auto}
     .bento,.steps{grid-template-columns:1fr 1fr}
     .blob{max-width:320px;margin:0 auto}
     .float{display:none}
     .brand{transform:none!important}
   }
-  @media(max-width:520px){.bento,.steps{grid-template-columns:1fr}.b.big{grid-column:span 1}}
+  @media(max-width:520px){.bento,.steps,.opts{grid-template-columns:1fr}.b.big{grid-column:span 1}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a href="#" class="logo">ugc by rimsha ✿</a>
-  <div class="pillnav"><a href="#about">About</a><a href="#make">What I make</a><a href="#brands">Brands</a><a href="#how">How</a></div>
+  <div class="pillnav"><a href="#about">About</a><a href="#for-brands">For brands</a><a href="#for-creators">For creators</a><a href="#portfolio">Portfolio</a></div>
   <a href="#contact" class="btn">Say hi 👋</a>
 </div></nav>
 
@@ -91,7 +128,7 @@
   <span class="sticker">🇵🇰 UGC creator from Pakistan</span>
   <h1>I make your brand<br><span class="hl">feel like</span> a <span class="hl2">friend's</span><br>recommendation.</h1>
   <p class="lead">Hi, I'm Rimsha! I create fun, real, scroll-stopping content that makes people actually want what you sell.</p>
-  <div class="cta"><a href="#contact" class="btn">Let's collab</a><a href="#brands" class="btn w">See who I've worked with</a></div>
+  <div class="cta"><a href="#for-brands" class="btn">I'm a brand</a><a href="#for-creators" class="btn w">I'm a creator</a></div>
 </div></header>
 
 <section id="about"><div class="wrap about">
@@ -109,7 +146,31 @@
   </div>
 </div></section>
 
-<section id="make"><div class="wrap">
+
+<section id="paths" style="padding-top:0"><div class="wrap">
+  <span class="kicker">Pick your path</span>
+  <h2>Who are you here as? 👀</h2>
+  <div class="split">
+    <a href="#for-brands" class="side s-brand">
+      <span class="e" style="font-size:40px">🛍️</span>
+      <h3>For brands</h3>
+      <p>Want content that sells without feeling like an ad? Let's make it.</p>
+      <ul><li>UGC video ads, unboxings & reviews</li><li>Hooks, scripts & strategy included</li><li>Ready-to-post files</li></ul>
+      <span class="go">Work with me →</span>
+    </a>
+    <a href="#for-creators" class="side s-creator">
+      <span class="e" style="font-size:40px">🎀</span>
+      <h3>For creators</h3>
+      <p>Starting out or stuck? Get PR opportunities, guidance and real teaching.</p>
+      <ul><li>Free WhatsApp community with PR forms</li><li>1:1 consultation if you're struggling</li><li>Paid 1:1 UGC classes</li></ul>
+      <span class="go">Grow with me →</span>
+    </a>
+  </div>
+</div></section>
+
+<section id="for-brands" style="padding-bottom:0"><div class="wrap"><div class="part">🛍️ For brands</div></div></section>
+
+<section id="make" style="padding-top:30px"><div class="wrap">
   <span class="kicker">What I make</span>
   <h2>Pick your flavour 🍦</h2>
   <div class="bento">
@@ -143,6 +204,51 @@
   </div>
 </div></section>
 
+
+<section id="for-creators"><div class="wrap">
+  <div class="part">🎀 For creators</div>
+  <span class="kicker">Grow with me</span>
+  <h2>Two ways I can help you 🌱</h2>
+  <div class="offers">
+    <div class="offer o-free">
+      <span class="tag">FREE</span>
+      <h3>Creator Community 💬</h3>
+      <p>My free WhatsApp community for UGC creators and influencers in Pakistan.</p>
+      <ul>
+        <li>PR forms shared as soon as they open</li>
+        <li>Brand collab & paid opportunities</li>
+        <li>Tips, updates and support from other creators</li>
+      </ul>
+      <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27d%20love%20to%20join%20your%20free%20creator%20community%20%F0%9F%92%AC" id="community-link" class="btn" target="_blank" rel="noopener">Join free on WhatsApp</a>
+    </div>
+    <div class="offer o-paid">
+      <span class="tag">PAID</span>
+      <h3>Learn with me, 1:1 ✨</h3>
+      <p>Personal guidance from someone who runs an influencer agency and creates UGC herself.</p>
+      <div class="opts">
+        <div class="opt">
+          <span class="e">🧭</span>
+          <h4>Consultation</h4>
+          <p>Struggling with your content, pricing, pitching or getting brands to reply? Book a call and we'll fix it together.</p>
+          <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27d%20like%20to%20book%20a%20consultation%20call." class="btn" target="_blank" rel="noopener">Book a consultation</a>
+        </div>
+        <div class="opt">
+          <span class="e">🎓</span>
+          <h4>1:1 UGC Class</h4>
+          <p>Paid private classes where I teach you UGC step by step: filming, hooks, editing, portfolio and landing brand deals.</p>
+          <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27m%20interested%20in%20your%201%3A1%20UGC%20class." class="btn" target="_blank" rel="noopener">Join the class</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="portfolio"><div class="wrap">
+  <span class="kicker">Portfolio</span>
+  <h2>See my work 🎬</h2>
+  <div class="reels" id="reels"></div>
+</div></section>
+
 <section id="contact"><div class="wrap">
   <div class="contact">
     <h2>Wanna work together? 💌</h2>
@@ -156,5 +262,22 @@
 </div></section>
 
 <footer>made with 💛 by UGC by Rimsha · 2026</footer>
+<script>
+  // ── Portfolio: paste Instagram reel links here, one per line ──
+  const REELS = [
+    // "https://www.instagram.com/reel/XXXXXXXXXXX/",
+  ];
+  // ── Free community: paste your WhatsApp group invite link here ──
+  const COMMUNITY_LINK = "";
+
+  if (COMMUNITY_LINK) document.getElementById("community-link").href = COMMUNITY_LINK;
+  const box = document.getElementById("reels");
+  if (REELS.length) {
+    box.innerHTML = REELS.map(u => `<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="${u}" data-instgrm-version="14"><a href="${u}">View on Instagram</a></blockquote></div>`).join("");
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc);
+  } else {
+    box.innerHTML = [1,2,3].map(() => `<div class="reel ph"><div><b>🎬</b>Reel coming soon</div></div>`).join("");
+  }
+</script>
 </body>
 </html>
