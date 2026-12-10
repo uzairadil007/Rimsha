@@ -9,6 +9,7 @@
 <style>
   :root{--bg:#fff4ec;--ink:#2a1a14;--coral:#ff6b4a;--pink:#ffc2d1;--butter:#ffe27a;--mint:#bdf0d6;--lilac:#d9c8ff;--mute:#7a6259}
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -162,7 +163,7 @@
       <span class="e" style="font-size:40px">🎀</span>
       <h3>For creators</h3>
       <p>Starting out or stuck? Get PR opportunities, guidance and real teaching.</p>
-      <ul><li>Free WhatsApp community with PR forms</li><li>1:1 consultation if you're struggling</li><li>Paid 1:1 UGC classes</li></ul>
+      <ul><li>Free Skool community + Instagram channel</li><li>1:1 consultation if you're struggling</li><li>Paid 1:1 UGC classes</li></ul>
       <span class="go">Grow with me →</span>
     </a>
   </div>
@@ -185,11 +186,11 @@
 
 <section id="brands"><div class="wrap">
   <span class="kicker">Brands I work with</span>
-  <h2>My brand besties 💛</h2>
+  <h2>Best brands 💛</h2>
   <div class="brands">
-    <div class="brand"><div class="av" style="background:var(--mint)">TD</div><h3>TSK Diet</h3><span class="h">@tsk_diet</span><p>Nutrition coaching content that makes healthy eating feel doable.</p></div>
-    <div class="brand"><div class="av" style="background:var(--butter)">HO</div><h3>Hustlers Only</h3><span class="h">@hustlersonly.official</span><p>Big-energy lifestyle content for people who are always grinding.</p></div>
-    <div class="brand"><div class="av" style="background:var(--pink)">IG</div><h3>IronGear Fitness</h3><span class="h">@irongear_fitness</span><p>Gym gear in action — demos, workouts and honest takes.</p></div>
+    <div class="brand"><div class="av" style="background:var(--mint)">JP</div><h3>Jehnpharm</h3></div>
+    <div class="brand"><div class="av" style="background:var(--butter)">SP</div><h3>Skin Pantry</h3></div>
+    <div class="brand"><div class="av" style="background:var(--pink)">OT</div><h3>Organic Travellers</h3></div>
   </div>
 </div></section>
 
@@ -213,13 +214,16 @@
     <div class="offer o-free">
       <span class="tag">FREE</span>
       <h3>Creator Community 💬</h3>
-      <p>My free WhatsApp community for UGC creators and influencers in Pakistan.</p>
+      <p>My free community on Skool for UGC creators and influencers in Pakistan, plus my Instagram channel for quick updates.</p>
       <ul>
         <li>PR forms shared as soon as they open</li>
         <li>Brand collab & paid opportunities</li>
         <li>Tips, updates and support from other creators</li>
       </ul>
-      <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27d%20love%20to%20join%20your%20free%20creator%20community%20%F0%9F%92%AC" id="community-link" class="btn" target="_blank" rel="noopener">Join free on WhatsApp</a>
+      <div class="cta" style="justify-content:flex-start;margin-top:auto">
+        <a href="#" id="community-link" class="btn" target="_blank" rel="noopener" hidden>Join free on Skool</a>
+        <a href="https://www.instagram.com/channel/Abaesh3R4vXAbEQb/" class="btn w" target="_blank" rel="noopener">Join my Insta channel</a>
+      </div>
     </div>
     <div class="offer o-paid">
       <span class="tag">PAID</span>
@@ -257,7 +261,7 @@
       <a href="mailto:support@jugaar.media" class="btn">support@jugaar.media</a>
       <a href="https://wa.me/923285969092" class="btn">WhatsApp me</a>
     </div>
-    <div class="socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="https://jugaar.media">jugaar.media</a></div>
+    <div class="socials"><a href="https://www.instagram.com/channel/Abaesh3R4vXAbEQb/" target="_blank" rel="noopener">Insta channel</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="https://jugaar.media">jugaar.media</a></div>
   </div>
 </div></section>
 
@@ -267,10 +271,10 @@
   const REELS = [
     // "https://www.instagram.com/reel/XXXXXXXXXXX/",
   ];
-  // ── Free community: paste your WhatsApp group invite link here ──
+  // ── Free community: paste your Skool community link here ──
   const COMMUNITY_LINK = "";
 
-  if (COMMUNITY_LINK) document.getElementById("community-link").href = COMMUNITY_LINK;
+  if (COMMUNITY_LINK) { const c = document.getElementById("community-link"); c.href = COMMUNITY_LINK; c.hidden = false; }
   const box = document.getElementById("reels");
   if (REELS.length) {
     box.innerHTML = REELS.map(u => `<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="${u}" data-instgrm-version="14"><a href="${u}">View on Instagram</a></blockquote></div>`).join("");
