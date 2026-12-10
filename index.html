@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UGC by Rimsha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,6 +106,33 @@
   .reel .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important}
   .reel.ph{aspect-ratio:9/16;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-weight:500;background:repeating-linear-gradient(45deg,#fff,#fff 14px,#fff4ec 14px,#fff4ec 28px)}
   .reel.ph b{display:block;font-family:"Bricolage Grotesque";font-size:46px;color:var(--ink)}
+  .reach{margin-top:44px;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:28px;padding:34px 24px;box-shadow:6px 6px 0 var(--ink)}
+  .reach p{font-family:"Bricolage Grotesque";font-weight:800;font-size:24px;letter-spacing:-.02em;margin-bottom:20px}
+  /* ── animations ── */
+  @keyframes rise{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+  @keyframes pop{0%{opacity:0;scale:.6}70%{scale:1.08}100%{opacity:1;scale:1}}
+  @keyframes wiggle{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
+  @keyframes shimmer{to{background-position:200% 0}}
+  @keyframes spinslow{to{rotate:360deg}}
+  .js .rv{opacity:0;translate:0 40px;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;translate:0 0}
+  .js header .sticker{animation:pop .6s .1s both}
+  .js header h1{animation:rise .9s .2s both}
+  .js header h1 .hl{animation:pop .6s .8s both}
+  .js header h1 .hl2{animation:pop .6s 1s both}
+  .js header .lead{animation:rise .8s .5s both}
+  .js header .cta{animation:rise .8s .7s both}
+  nav{animation:rise .6s both}
+  .btn:hover{animation:wiggle .4s}
+  .b,.side,.offer,.opt,.st,.reel{transition:transform .25s,box-shadow .25s}
+  .b:hover,.opt:hover,.st:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+  .st:hover .num{animation:spinslow .8s}
+  .b:hover .e,.opt:hover .e,.side:hover .e{display:inline-block;animation:wiggle .5s}
+  .chip{transition:transform .2s}.chip:hover{transform:rotate(-3deg) scale(1.06)}
+  .blob{animation:morph 8s ease-in-out infinite}
+  @keyframes morph{50%{border-radius:58% 42% 55% 45%/45% 58% 42% 55%}}
+  .reel.ph{background-size:200% 100%;animation:shimmer 6s linear infinite}
+  @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;translate:none}}
   footer{padding:40px 0;text-align:center;color:var(--mute);font-size:14px}
   @media(max-width:880px){
     .pillnav{display:none}
@@ -121,7 +149,7 @@
 <body>
 <nav><div class="wrap">
   <a href="#" class="logo">ugc by rimsha ✿</a>
-  <div class="pillnav"><a href="#about">About</a><a href="#for-brands">For brands</a><a href="#for-creators">For creators</a><a href="#portfolio">Portfolio</a></div>
+  <div class="pillnav"><a href="#about">About</a><a href="#for-brands">For brands</a><a href="#portfolio">Portfolio</a><a href="#for-creators">For creators</a></div>
   <a href="#contact" class="btn">Say hi 👋</a>
 </div></nav>
 
@@ -204,8 +232,22 @@
     <div class="st"><div class="num">3</div><h3>I create</h3><p>Shot, edited, captioned — done.</p></div>
     <div class="st"><div class="num">4</div><h3>You post</h3><p>Ready-to-use files + one free revision.</p></div>
   </div>
+  <div class="reach">
+    <p>Ready to start? Reach me wherever is easiest 👇</p>
+    <div class="cta">
+      <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27d%20love%20to%20collab%20on%20UGC%20content." class="btn" target="_blank" rel="noopener">💬 WhatsApp me</a>
+      <a href="mailto:support@jugaar.media?subject=UGC%20collab" class="btn w">✉️ Email me</a>
+      <a href="#" id="insta-dm" class="btn w" target="_blank" rel="noopener" hidden>📩 Insta DM</a>
+    </div>
+  </div>
 </div></section>
 
+
+<section id="portfolio"><div class="wrap">
+  <span class="kicker">Portfolio</span>
+  <h2>See my work 🎬</h2>
+  <div class="reels" id="reels"></div>
+</div></section>
 
 <section id="for-creators"><div class="wrap">
   <div class="part">🎀 For creators</div>
@@ -248,12 +290,6 @@
   </div>
 </div></section>
 
-<section id="portfolio"><div class="wrap">
-  <span class="kicker">Portfolio</span>
-  <h2>See my work 🎬</h2>
-  <div class="reels" id="reels"></div>
-</div></section>
-
 <section id="contact"><div class="wrap">
   <div class="contact">
     <h2>Wanna work together? 💌</h2>
@@ -283,6 +319,20 @@
   } else {
     box.innerHTML = [1,2,3].map(() => `<div class="reel ph"><div><b>🎬</b>Reel coming soon</div></div>`).join("");
   }
+
+  // ── Insta DM: put your Instagram username here (without @) ──
+  const INSTA_HANDLE = "";
+  if (INSTA_HANDLE) { const d = document.getElementById("insta-dm"); d.href = "https://ig.me/m/" + INSTA_HANDLE; d.hidden = false; }
+
+  // ── Scroll reveal ──
+  const groups = ["section .kicker","section h2",".part",".about .blob",".about p",".chips",".split>*",".bento>*",".brands>*",".steps>*",".reach",".reels>*",".offers>*",".opt",".contact"];
+  document.querySelectorAll(groups.join(",")).forEach(el => {
+    el.classList.add("rv");
+    const sibs = [...el.parentElement.children].filter(x => x.matches(groups.join(",")));
+    el.style.setProperty("--d", (Math.max(0, sibs.indexOf(el)) * 0.09) + "s");
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12, rootMargin: "0px 0px -40px 0px"});
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
