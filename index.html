@@ -24,7 +24,7 @@
   .btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:14px 26px;border-radius:999px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
   .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
   .btn.w{background:#fff;color:var(--ink)}
-  header{padding:60px 0 100px;text-align:center;position:relative}
+  header{padding:50px 0 100px;text-align:center;position:relative;overflow-x:clip}
   .sticker{display:inline-block;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px;transform:rotate(-3deg);margin-bottom:26px}
   h1{font-size:clamp(50px,9vw,120px);font-weight:800;line-height:.95}
   h1 .hl{background:var(--pink);padding:0 .15em;border-radius:.2em;display:inline-block;transform:rotate(-2deg)}
@@ -137,13 +137,38 @@
   @keyframes morph{50%{border-radius:58% 42% 55% 45%/45% 58% 42% 55%}}
   .reel.ph{background-size:200% 100%;animation:shimmer 6s linear infinite}
   @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;translate:none}}
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;text-align:left}
+  .hero h1{font-size:clamp(44px,6.2vw,86px)}
+  .hero .lead{margin:26px 0 34px}
+  .hero .cta{justify-content:flex-start}
+  .hero-pic{position:relative;max-width:420px;justify-self:center;width:100%}
+  .frame{border:2px solid var(--ink);border-radius:32px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);background:var(--pink)}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;object-position:center 30%}
+  .hero-pic .tag{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);animation:bob 4s ease-in-out infinite}
+  .t1{top:8%;left:-18%;background:var(--butter)!important;rotate:-6deg}
+  .t2{top:34%;right:-16%;background:var(--mint)!important;rotate:5deg;animation-delay:1s!important}
+  .t3{bottom:24%;left:-20%;background:var(--lilac)!important;rotate:4deg;animation-delay:2s!important}
+  .t4{bottom:5%;right:-12%;background:var(--pink)!important;rotate:-4deg;animation-delay:1.5s!important}
+  .hero-pic .hi{position:absolute;top:-22px;right:18px;background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-family:"Bricolage Grotesque";font-weight:800;rotate:-5deg}
+  .js .hero-pic .frame{animation:pop .8s .4s both}
+  .js .hero-pic .tag{animation:pop .5s both,bob 4s 1.6s ease-in-out infinite}
+  .js .t1{animation-delay:.9s,1.6s!important}.js .t2{animation-delay:1.05s,2.2s!important}.js .t3{animation-delay:1.2s,2.6s!important}.js .t4{animation-delay:1.35s,2s!important}
+  .js .hero-pic .hi{animation:pop .5s 1.5s both}
+  @media(max-width:880px){
+    .hero{grid-template-columns:1fr;gap:60px;text-align:center}
+    .hero .cta{justify-content:center}
+    .hero .lead{margin:24px auto 30px}
+    .hero-pic{max-width:300px}
+    .t1,.t3{left:-12%}.t2,.t4{right:-12%}
+    .hero-pic .tag{font-size:12px;padding:6px 12px}
+  }
   footer{padding:40px 0;text-align:center;color:var(--mute);font-size:14px}
   @media(max-width:880px){
     .pillnav{display:none}
     .about,.brands,.split,.offers,.reels{grid-template-columns:1fr}
     .reels,.reels.has{max-width:420px;margin:0 auto;grid-template-columns:1fr}
     .bento,.steps{grid-template-columns:1fr 1fr}
-    .blob{max-width:320px;margin:0 auto}
+    .blob{max-width:320px;width:100%;margin:0 auto}
     .float{display:none}
     .brand{transform:none!important}
   }
@@ -157,12 +182,21 @@
   <a href="#contact" class="btn">Say hi 👋</a>
 </div></nav>
 
-<header><div class="wrap">
-  <span class="float f1">📦</span><span class="float f2">🎬</span><span class="float f3">✨</span>
-  <span class="sticker">🇵🇰 UGC creator from Pakistan</span>
-  <h1>I make your brand<br><span class="hl">feel like</span> a <span class="hl2">friend's</span><br>recommendation.</h1>
-  <p class="lead">Hi, I'm Rimsha! I create fun, real, scroll-stopping content that makes people actually want what you sell.</p>
-  <div class="cta"><a href="#for-brands" class="btn">I'm a brand</a><a href="#for-creators" class="btn w">I'm a creator</a></div>
+<header><div class="wrap hero">
+  <div class="hero-text">
+    <span class="sticker">🇵🇰 UGC creator from Pakistan</span>
+    <h1>I make your brand <span class="hl">feel like</span> a <span class="hl2">friend's</span> recommendation.</h1>
+    <p class="lead">Hi, I'm Rimsha! I create fun, real, scroll-stopping content that makes people actually want what you sell.</p>
+    <div class="cta"><a href="#for-brands" class="btn">I'm a brand</a><a href="#for-creators" class="btn w">I'm a creator</a></div>
+  </div>
+  <div class="hero-pic">
+    <div class="frame"><img src="rimsha.jpg" alt="Rimsha, UGC creator, in a cream crochet cardigan with red bows" width="720" height="1280"></div>
+    <span class="tag t1">📦 Unboxings</span>
+    <span class="tag t2">💬 Honest reviews</span>
+    <span class="tag t3">📸 Product shoots</span>
+    <span class="tag t4">✨ Aesthetic reels</span>
+    <span class="hi">hi, I'm Rimsha ✿</span>
+  </div>
 </div></header>
 
 <section id="about"><div class="wrap about">
