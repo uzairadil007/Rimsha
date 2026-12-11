@@ -5,229 +5,189 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UGC by Rimsha</title>
+<meta name="description" content="Rimsha is a UGC creator from Pakistan making unboxings, reviews, product shoots and video ads for brands, and helping new creators grow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#fff4ec;--ink:#2a1a14;--coral:#ff6b4a;--pink:#ffc2d1;--butter:#ffe27a;--mint:#bdf0d6;--lilac:#d9c8ff;--mute:#7a6259}
+  :root{--bg:#fff8f3;--card:#fff;--ink:#241712;--mute:#7a6a63;--line:#ecdcd2;--coral:#ff6b4a;--soft:#ffe9e1}
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
-  body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6;font-size:15px}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
-  nav{padding:20px 0}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center}
-  .pillnav{display:flex;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px}
-  .pillnav a{padding:8px 16px;border-radius:999px;font-weight:500;font-size:14px}
-  .pillnav a:hover{background:var(--butter)}
-  .logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:24px}
-  .btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:14px 26px;border-radius:999px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-  .btn.w{background:#fff;color:var(--ink)}
-  header{padding:50px 0 100px;text-align:center;position:relative;overflow-x:clip}
-  .sticker{display:inline-block;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px;transform:rotate(-3deg);margin-bottom:26px}
-  h1{font-size:clamp(50px,9vw,120px);font-weight:800;line-height:.95}
-  h1 .hl{background:var(--pink);padding:0 .15em;border-radius:.2em;display:inline-block;transform:rotate(-2deg)}
-  h1 .hl2{background:var(--butter);padding:0 .15em;border-radius:.2em;display:inline-block;transform:rotate(1.5deg)}
-  .lead{font-size:20px;color:var(--mute);max-width:600px;margin:30px auto 38px}
-  .cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-  .float{position:absolute;font-size:44px;animation:bob 4s ease-in-out infinite}
-  .f1{top:80px;left:6%}.f2{top:220px;right:7%;animation-delay:1s}.f3{bottom:60px;left:14%;animation-delay:2s}
-  @keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
-  section{padding:90px 0}
-  .kicker{display:inline-block;background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:20px}
-  h2{font-size:clamp(38px,5.5vw,68px);font-weight:800;line-height:1;margin-bottom:40px}
-  .about{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
-  .blob{aspect-ratio:1;background:var(--lilac);border:2px solid var(--ink);border-radius:46% 54% 42% 58%/55% 45% 55% 45%;display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:110px;box-shadow:8px 8px 0 var(--ink)}
-  .about p{font-size:18px;color:var(--mute);margin-bottom:18px}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .chip{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;background:#fff}
-  .chip b{color:var(--coral)}
-  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .b{border:2px solid var(--ink);border-radius:26px;padding:28px;box-shadow:5px 5px 0 var(--ink)}
-  .b h3{font-size:24px;font-weight:800;margin:14px 0 6px}
-  .b p{font-size:15px;color:#4d3a33}
-  .b .e{font-size:34px}
-  .b.big{grid-column:span 2}
-  .c1{background:var(--pink)}.c2{background:var(--butter)}.c3{background:var(--mint)}.c4{background:var(--lilac)}.c5{background:#fff}.c6{background:var(--coral);color:#fff}.c6 p{color:#ffe9e2}
-  .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .brand{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:30px;transition:transform .2s}
-  .brand:nth-child(1){transform:rotate(-1.5deg)}.brand:nth-child(3){transform:rotate(1.5deg)}
-  .brand:hover{transform:rotate(0) scale(1.03)}
-  .brand .av{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque";font-size:20px;margin-bottom:18px}
-  .brand h3{font-size:26px;font-weight:800}
-  .brand .h{color:var(--coral);font-weight:700;font-size:14px}
-  a.brand{display:block}
-  .brand p{margin-top:12px;color:var(--mute);font-size:15px}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .st{background:#fff;border:2px dashed var(--ink);border-radius:22px;padding:26px;text-align:center}
-  .st .num{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:var(--butter);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque";font-size:22px}
-  .st h3{font-size:20px;font-weight:800;margin-bottom:6px}
-  .st p{font-size:14px;color:var(--mute)}
-  .contact{background:var(--coral);border:2px solid var(--ink);border-radius:36px;padding:70px 40px;text-align:center;color:#fff;box-shadow:10px 10px 0 var(--ink)}
-  .contact h2{margin-bottom:16px}
-  .contact p{font-size:19px;color:#ffe9e2;margin-bottom:34px}
-  .contact .btn{background:#fff;color:var(--ink)}
-  .socials{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
-  .socials a{background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500}
-  /* breakdown */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .side{border:2px solid var(--ink);border-radius:30px;padding:38px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;gap:14px;transition:transform .15s,box-shadow .15s}
-  .side:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
-  .side h3{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1}
-  .side p{color:#4d3a33;font-size:16px}
-  .side ul{list-style:none;display:grid;gap:6px;font-weight:500;font-size:15px}
-  .side ul li:before{content:"✿ ";color:var(--coral)}
-  .side .go{margin-top:auto;font-weight:700;font-family:"Bricolage Grotesque";font-size:18px}
-  .s-brand{background:var(--butter)}.s-creator{background:var(--pink)}
-  .part{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
-  .part:after{content:"";flex:1;border-top:2px dashed var(--ink);opacity:.3}
-  /* creator offers */
-  .offers{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:stretch}
-  .offer{border:2px solid var(--ink);border-radius:30px;padding:34px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
-  .offer .tag{align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:13px;background:#fff;margin-bottom:16px}
-  .offer h3{font-size:32px;font-weight:800;line-height:1.05;margin-bottom:10px}
-  .offer>p{color:#4d3a33;margin-bottom:18px}
-  .offer ul{list-style:none;display:grid;gap:8px;margin-bottom:26px;font-size:15px}
-  .offer ul li:before{content:"✓ ";font-weight:800;color:var(--coral)}
-  .offer .btn{margin-top:auto;align-self:flex-start}
-  .o-free{background:var(--mint)}
-  .o-paid{background:#fff}
-  .opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;flex:1}
-  .opt{border:2px solid var(--ink);border-radius:22px;padding:24px;display:flex;flex-direction:column}
-  .opt:nth-child(1){background:var(--lilac)}.opt:nth-child(2){background:var(--butter)}
-  .opt .e{font-size:30px}
-  .opt h4{font-family:"Bricolage Grotesque";font-size:22px;font-weight:800;margin:8px 0 6px;letter-spacing:-.02em}
-  .opt p{font-size:14px;color:#4d3a33;margin-bottom:18px}
-  .opt .btn{margin-top:auto;padding:11px 20px;font-size:14px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  h1,h2,h3,h4{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em;line-height:1.1}
+
+  /* nav */
+  nav{padding:16px 0;position:sticky;top:0;z-index:10;background:rgba(255,248,243,.85);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  nav.scrolled{border-color:var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:19px}
+  .links{display:flex;gap:26px;font-size:14px;color:var(--mute)}
+  .links a:hover{color:var(--ink)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;font-weight:500;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s}
+  .btn:hover{transform:translateY(-1px);background:var(--coral);border-color:var(--coral)}
+  .btn.o{background:transparent;color:var(--ink)}
+  .btn.o:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.sm{padding:7px 14px;font-size:13px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* hero */
+  header{padding:48px 0 64px}
+  .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:16px}
+  .eyebrow b{color:var(--coral);font-weight:700}
+  h1{font-size:clamp(36px,5vw,60px);font-weight:800}
+  h1 em{font-style:normal;color:var(--coral)}
+  .lead{font-size:17px;color:var(--mute);max-width:470px;margin:18px 0 26px}
+  .hero-pic{position:relative;max-width:340px;width:100%;justify-self:center}
+  .hero-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;border-radius:22px}
+  .hero-pic .tag{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;white-space:nowrap;box-shadow:0 4px 14px rgba(36,23,18,.08)}
+  .t1{top:10%;left:-14%}.t2{top:42%;right:-12%}.t3{bottom:10%;left:-10%}
+
+  /* sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .label{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+  h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-bottom:10px}
+  .sub{color:var(--mute);max-width:560px;margin-bottom:30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h3{font-size:18px;font-weight:700;margin-bottom:4px}
+  .card p{color:var(--mute);font-size:14px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .about p{color:var(--mute);margin-bottom:12px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .facts span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px}
+  .facts b{color:var(--coral)}
+
+  /* paths */
+  .path{display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+  .path:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .path h3{font-size:22px}
+  .path ul{list-style:none;font-size:14px;color:var(--mute);display:grid;gap:3px;margin:4px 0 8px}
+  .path ul li:before{content:"— ";color:var(--coral)}
+  .path .go{margin-top:auto;font-weight:700;font-size:14px}
+
+  /* ugc info */
+  .ugc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ugc .card.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+  .ugc .card.dark p{color:#d9cbc4}
+  .ticks{list-style:none;display:grid;gap:8px;font-size:14px}
+  .ticks li{padding-left:22px;position:relative;color:var(--mute)}
+  .ticks li b{color:var(--ink);font-weight:700}
+  .ticks li:before{content:"✓";position:absolute;left:0;color:var(--coral);font-weight:700}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .vs h4{font-size:15px;margin-bottom:4px}
+  .num{font-family:"Bricolage Grotesque";font-weight:800;font-size:14px;color:var(--coral);margin-bottom:6px;display:block}
+
+  /* brands */
+  .brand{display:flex;align-items:center;gap:12px;transition:border-color .2s}
+  .brand:hover{border-color:var(--ink)}
+  .brand .av{width:40px;height:40px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--coral)}
+  .brand h3{font-size:16px;margin:0}
+  .brand span{font-size:13px;color:var(--mute)}
+
+  .reach{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .reach p{font-weight:700;font-family:"Bricolage Grotesque";font-size:18px;color:var(--ink)}
+
   /* portfolio */
-  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
-  .reel{background:#fff;border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);min-height:200px}
-  .reel .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important}
-  .reels.has{grid-template-columns:repeat(2,1fr);max-width:820px;margin:0 auto}
-  .reel blockquote>a{display:block;padding:60px 20px;text-align:center;font-weight:700;color:var(--coral)}
-  .rlabel{display:block;padding:12px 18px;border-bottom:2px solid var(--ink);background:var(--butter);font-family:"Bricolage Grotesque";font-weight:800;font-size:18px}
-  .reel:nth-child(2) .rlabel{background:var(--mint)}.reel:nth-child(3) .rlabel{background:var(--pink)}.reel:nth-child(4) .rlabel{background:var(--lilac)}
-  .reel.ph{aspect-ratio:9/16;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-weight:500;background:repeating-linear-gradient(45deg,#fff,#fff 14px,#fff4ec 14px,#fff4ec 28px)}
-  .reel.ph b{display:block;font-family:"Bricolage Grotesque";font-size:46px;color:var(--ink)}
-  .reach{margin-top:44px;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:28px;padding:34px 24px;box-shadow:6px 6px 0 var(--ink)}
-  .reach p{font-family:"Bricolage Grotesque";font-weight:800;font-size:24px;letter-spacing:-.02em;margin-bottom:20px}
-  /* ── animations ── */
-  @keyframes rise{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
-  @keyframes pop{0%{opacity:0;scale:.6}70%{scale:1.08}100%{opacity:1;scale:1}}
-  @keyframes wiggle{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
-  @keyframes shimmer{to{background-position:200% 0}}
-  @keyframes spinslow{to{rotate:360deg}}
-  .js .rv{opacity:0;translate:0 40px;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .reels{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px}
+  .reel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .reel .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  .reel blockquote>a{display:block;padding:50px 20px;text-align:center;font-weight:500;color:var(--coral)}
+  .rlabel{display:block;padding:10px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+
+  /* creators */
+  .offer{display:flex;flex-direction:column;gap:6px}
+  .pill{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--coral);margin-bottom:6px}
+  .offer h3{font-size:20px}
+  .offer .ticks{margin:8px 0 14px}
+  .offer .cta{margin-top:auto}
+
+  /* contact */
+  .contact{text-align:center;padding:72px 0}
+  .contact .sub{margin:0 auto 22px}
+  .contact .cta{justify-content:center}
+  .socials{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:14px;color:var(--mute)}
+  .socials a:hover{color:var(--coral)}
+  footer{padding:26px 0;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+
+  /* subtle motion */
+  .js .rv{opacity:0;translate:0 16px;transition:opacity .6s ease,translate .6s ease;transition-delay:var(--d,0s)}
   .js .rv.in{opacity:1;translate:0 0}
-  .js header .sticker{animation:pop .6s .1s both}
-  .js header h1{animation:rise .9s .2s both}
-  .js header h1 .hl{animation:pop .6s .8s both}
-  .js header h1 .hl2{animation:pop .6s 1s both}
-  .js header .lead{animation:rise .8s .5s both}
-  .js header .cta{animation:rise .8s .7s both}
-  nav{animation:rise .6s both}
-  .btn:hover{animation:wiggle .4s}
-  .b,.side,.offer,.opt,.st,.reel{transition:transform .25s,box-shadow .25s}
-  .b:hover,.opt:hover,.st:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
-  .st:hover .num{animation:spinslow .8s}
-  .b:hover .e,.opt:hover .e,.side:hover .e{display:inline-block;animation:wiggle .5s}
-  .chip{transition:transform .2s}.chip:hover{transform:rotate(-3deg) scale(1.06)}
-  .blob{animation:morph 8s ease-in-out infinite}
-  @keyframes morph{50%{border-radius:58% 42% 55% 45%/45% 58% 42% 55%}}
-  .reel.ph{background-size:200% 100%;animation:shimmer 6s linear infinite}
-  @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;translate:none}}
-  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;text-align:left}
-  .hero h1{font-size:clamp(44px,6.2vw,86px)}
-  .hero .lead{margin:26px 0 34px}
-  .hero .cta{justify-content:flex-start}
-  .hero-pic{position:relative;max-width:420px;justify-self:center;width:100%}
-  .frame{border:2px solid var(--ink);border-radius:32px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);background:var(--pink)}
-  .frame img{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;object-position:center 30%}
-  .hero-pic .tag{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);animation:bob 4s ease-in-out infinite}
-  .t1{top:8%;left:-18%;background:var(--butter)!important;rotate:-6deg}
-  .t2{top:34%;right:-16%;background:var(--mint)!important;rotate:5deg;animation-delay:1s!important}
-  .t3{bottom:24%;left:-20%;background:var(--lilac)!important;rotate:4deg;animation-delay:2s!important}
-  .t4{bottom:5%;right:-12%;background:var(--pink)!important;rotate:-4deg;animation-delay:1.5s!important}
-  .hero-pic .hi{position:absolute;top:-22px;right:18px;background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 14px;font-family:"Bricolage Grotesque";font-weight:800;rotate:-5deg}
-  .js .hero-pic .frame{animation:pop .8s .4s both}
-  .js .hero-pic .tag{animation:pop .5s both,bob 4s 1.6s ease-in-out infinite}
-  .js .t1{animation-delay:.9s,1.6s!important}.js .t2{animation-delay:1.05s,2.2s!important}.js .t3{animation-delay:1.2s,2.6s!important}.js .t4{animation-delay:1.35s,2s!important}
-  .js .hero-pic .hi{animation:pop .5s 1.5s both}
-  @media(max-width:880px){
-    .hero{grid-template-columns:1fr;gap:60px;text-align:center}
+  @keyframes fade{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+  .js .hero-text>*{animation:fade .7s both}
+  .js .hero-text>*:nth-child(2){animation-delay:.08s}.js .hero-text>*:nth-child(3){animation-delay:.16s}.js .hero-text>*:nth-child(4){animation-delay:.24s}
+  .js .hero-pic{animation:fade .9s .2s both}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;translate:none}html{scroll-behavior:auto}}
+
+  @media(max-width:860px){
+    .links{display:none}
+    .hero,.about,.ugc,.g3,.g2{grid-template-columns:1fr}
+    .g4{grid-template-columns:1fr 1fr}
+    .hero{gap:40px;text-align:center}
+    .hero .lead{margin:16px auto 22px}
     .hero .cta{justify-content:center}
-    .hero .lead{margin:24px auto 30px}
-    .hero-pic{max-width:300px}
-    .t1,.t3{left:-12%}.t2,.t4{right:-12%}
-    .hero-pic .tag{font-size:12px;padding:6px 12px}
+    .hero-pic{max-width:270px}
+    .t1,.t3{left:-8%}.t2{right:-8%}
+    section{padding:48px 0}
+    .reels{grid-template-columns:1fr;max-width:400px;margin:0 auto}
+    .about{gap:10px}
   }
-  footer{padding:40px 0;text-align:center;color:var(--mute);font-size:14px}
-  @media(max-width:880px){
-    .pillnav{display:none}
-    .about,.brands,.split,.offers,.reels{grid-template-columns:1fr}
-    .reels,.reels.has{max-width:420px;margin:0 auto;grid-template-columns:1fr}
-    .bento,.steps{grid-template-columns:1fr 1fr}
-    .blob{max-width:320px;width:100%;margin:0 auto}
-    .float{display:none}
-    .brand{transform:none!important}
-  }
-  @media(max-width:520px){.bento,.steps,.opts{grid-template-columns:1fr}.b.big{grid-column:span 1}}
+  @media(max-width:480px){.g4,.vs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
+<nav id="nav"><div class="wrap">
   <a href="#" class="logo">ugc by rimsha ✿</a>
-  <div class="pillnav"><a href="#about">About</a><a href="#for-brands">For brands</a><a href="#portfolio">Portfolio</a><a href="#for-creators">For creators</a></div>
-  <a href="#contact" class="btn">Say hi 👋</a>
+  <div class="links"><a href="#about">About</a><a href="#ugc">What is UGC</a><a href="#for-brands">For brands</a><a href="#portfolio">Portfolio</a><a href="#for-creators">For creators</a></div>
+  <a href="#contact" class="btn sm">Say hi</a>
 </div></nav>
 
 <header><div class="wrap hero">
   <div class="hero-text">
-    <span class="sticker">🇵🇰 UGC creator from Pakistan</span>
-    <h1>I make your brand <span class="hl">feel like</span> a <span class="hl2">friend's</span> recommendation.</h1>
-    <p class="lead">Hi, I'm Rimsha! I create fun, real, scroll-stopping content that makes people actually want what you sell.</p>
-    <div class="cta"><a href="#for-brands" class="btn">I'm a brand</a><a href="#for-creators" class="btn w">I'm a creator</a></div>
+    <span class="eyebrow"><b>UGC creator</b> · Pakistan</span>
+    <h1>I make your brand feel like a <em>friend's recommendation.</em></h1>
+    <p class="lead">Hi, I'm Rimsha. I create real, scroll-stopping content that makes people actually want what you sell.</p>
+    <div class="cta"><a href="#for-brands" class="btn">I'm a brand</a><a href="#for-creators" class="btn o">I'm a creator</a></div>
   </div>
   <div class="hero-pic">
-    <div class="frame"><img src="rimsha.jpg" alt="Rimsha, UGC creator, in a cream crochet cardigan with red bows" width="720" height="1280"></div>
+    <img src="rimsha.jpg" alt="Rimsha, UGC creator, in a cream crochet cardigan with red bows" width="720" height="1280">
     <span class="tag t1">📦 Unboxings</span>
-    <span class="tag t2">💬 Honest reviews</span>
+    <span class="tag t2">💬 Reviews</span>
     <span class="tag t3">📸 Product shoots</span>
-    <span class="tag t4">✨ Aesthetic reels</span>
-    <span class="hi">hi, I'm Rimsha ✿</span>
   </div>
 </div></header>
 
 <section id="about"><div class="wrap about">
-  <div class="blob">R</div>
   <div>
-    <span class="kicker">Who am I</span>
+    <span class="label">About</span>
     <h2>Part creator, part agency nerd.</h2>
-    <p>I'm Rimsha — I run Jugaar Media, a creative and influencer marketing agency, plus a fitness agency that manages coaches all over Pakistan.</p>
+  </div>
+  <div>
+    <p>I'm Rimsha. I run Jugaar Media, a creative and influencer marketing agency, plus a fitness agency that manages coaches all over Pakistan.</p>
     <p>So I know what brands need: content that looks effortless on camera but is planned to hit your goals behind the scenes.</p>
-    <div class="chips">
-      <span class="chip"><b>50+</b> coaches managed</span>
-      <span class="chip"><b>2</b> agencies</span>
-      <span class="chip">Islamabad · Karachi · Lahore</span>
-    </div>
+    <div class="facts"><span><b>50+</b> coaches managed</span><span><b>2</b> agencies</span><span>Islamabad · Karachi · Lahore</span></div>
   </div>
 </div></section>
 
-
-<section id="paths" style="padding-top:0"><div class="wrap">
-  <span class="kicker">Pick your path</span>
-  <h2>Who are you here as? 👀</h2>
-  <div class="split">
-    <a href="#for-brands" class="side s-brand">
-      <span class="e" style="font-size:40px">🛍️</span>
+<section id="paths"><div class="wrap">
+  <span class="label">Pick your path</span>
+  <h2>Who are you here as?</h2>
+  <p class="sub">Brands get content that sells. Creators get opportunities and guidance.</p>
+  <div class="grid g2">
+    <a href="#for-brands" class="card path">
       <h3>For brands</h3>
-      <p>Want content that sells without feeling like an ad? Let's make it.</p>
+      <p>Content that sells without feeling like an ad.</p>
       <ul><li>UGC video ads, unboxings & reviews</li><li>Hooks, scripts & strategy included</li><li>Ready-to-post files</li></ul>
       <span class="go">Work with me →</span>
     </a>
-    <a href="#for-creators" class="side s-creator">
-      <span class="e" style="font-size:40px">🎀</span>
+    <a href="#for-creators" class="card path">
       <h3>For creators</h3>
       <p>Starting out or stuck? Get PR opportunities, guidance and real teaching.</p>
       <ul><li>Free Skool community + Instagram channel</li><li>1:1 consultation if you're struggling</li><li>Paid 1:1 UGC classes</li></ul>
@@ -236,144 +196,177 @@
   </div>
 </div></section>
 
-<section id="for-brands" style="padding-bottom:0"><div class="wrap"><div class="part">🛍️ For brands</div></div></section>
+<section id="ugc"><div class="wrap">
+  <span class="label">UGC 101</span>
+  <h2>What is UGC, and why does it work?</h2>
+  <p class="sub">UGC (user-generated content) is short, natural video and photo content made by a real person instead of a studio. It looks like what people already watch on Instagram and TikTok, so it doesn't get skipped like a typical ad.</p>
+  <div class="ugc">
+    <div class="card dark">
+      <span class="num" style="color:#ffb3a1">Why brands use it</span>
+      <ul class="ticks">
+        <li style="color:#d9cbc4"><b style="color:#fff">Feels native.</b> Blends into the feed instead of looking like an ad.</li>
+        <li style="color:#d9cbc4"><b style="color:#fff">Builds trust.</b> A real person using your product is more convincing than a polished promo.</li>
+        <li style="color:#d9cbc4"><b style="color:#fff">Easy to test.</b> Different hooks and angles let you find what your audience responds to.</li>
+        <li style="color:#d9cbc4"><b style="color:#fff">Cost-effective.</b> No full production shoot needed for every new ad.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="num">What you get from me</span>
+      <ul class="ticks">
+        <li><b>Vertical 9:16 videos</b> ready for Reels, TikTok and Meta ads</li>
+        <li><b>Multiple hook options</b> so you can test what wins</li>
+        <li><b>Script & concept</b> shared for your approval before I shoot</li>
+        <li><b>Edited & captioned</b>, ready to post</li>
+        <li><b>One free revision</b> on every video</li>
+      </ul>
+    </div>
+  </div>
+  <div class="vs">
+    <div class="card"><h4>UGC</h4><p>You get the content to post on your own page and run as ads. It's built around your brand and your goals.</p></div>
+    <div class="card"><h4>Influencer post</h4><p>The creator posts to their own audience. Great for reach, but the content lives on their page.</p></div>
+  </div>
+</div></section>
 
-<section id="make" style="padding-top:30px"><div class="wrap">
-  <span class="kicker">What I make</span>
-  <h2>Pick your flavour 🍦</h2>
-  <div class="bento">
-    <div class="b c1 big"><span class="e">🎥</span><h3>UGC Video Ads</h3><p>Talking-to-camera ads made for Meta & TikTok — with a bunch of hooks so you can test what wins.</p></div>
-    <div class="b c2"><span class="e">📦</span><h3>Unboxings</h3><p>That "omg it's here" moment, on camera.</p></div>
-    <div class="b c3"><span class="e">💬</span><h3>Reviews</h3><p>Real opinions that build trust fast.</p></div>
-    <div class="b c4"><span class="e">☀️</span><h3>Lifestyle</h3><p>Your product in my actual day.</p></div>
-    <div class="b c5"><span class="e">📸</span><h3>Photos</h3><p>Cute, clean stills for your feed.</p></div>
-    <div class="b c6 big"><span class="e">🧠</span><h3>Scripts & Strategy</h3><p>Hooks, angles and content plans — the agency brain comes free with every video.</p></div>
+<section id="for-brands"><div class="wrap">
+  <span class="label">For brands · What I make</span>
+  <h2>Content formats</h2>
+  <p class="sub">Pick one or mix a few. Every video comes with the agency brain: hooks, angles and a plan.</p>
+  <div class="grid g3">
+    <div class="card"><h3>UGC video ads</h3><p>Talking-to-camera ads made for Meta & TikTok, with several hooks to test.</p></div>
+    <div class="card"><h3>Unboxings</h3><p>That "it's finally here" moment, on camera.</p></div>
+    <div class="card"><h3>Reviews</h3><p>Honest, real opinions that build trust fast.</p></div>
+    <div class="card"><h3>Lifestyle</h3><p>Your product in my actual day.</p></div>
+    <div class="card"><h3>Product photos</h3><p>Clean, aesthetic stills for your feed and website.</p></div>
+    <div class="card"><h3>Scripts & strategy</h3><p>Hooks, angles and content plans built around your goals.</p></div>
   </div>
 </div></section>
 
 <section id="brands"><div class="wrap">
-  <span class="kicker">Brands I work with</span>
-  <h2>Best brands 💛</h2>
-  <div class="brands">
-    <a class="brand" href="https://www.instagram.com/myjenpharm/" target="_blank" rel="noopener"><div class="av" style="background:var(--mint)">JP</div><h3>Jenpharm</h3><span class="h">@myjenpharm</span></a>
-    <a class="brand" href="https://www.instagram.com/skinpantry_/" target="_blank" rel="noopener"><div class="av" style="background:var(--butter)">SP</div><h3>Skin Pantry</h3><span class="h">@skinpantry_</span></a>
-    <a class="brand" href="https://www.instagram.com/organic_traveller/" target="_blank" rel="noopener"><div class="av" style="background:var(--pink)">OT</div><h3>Organic Travellers</h3><span class="h">@organic_traveller</span></a>
+  <span class="label">Brands I work with</span>
+  <h2>Best brands</h2>
+  <div class="grid g3" style="margin-top:24px">
+    <a class="card brand" href="https://www.instagram.com/myjenpharm/" target="_blank" rel="noopener"><div class="av">JP</div><div><h3>Jenpharm</h3><span>@myjenpharm</span></div></a>
+    <a class="card brand" href="https://www.instagram.com/skinpantry_/" target="_blank" rel="noopener"><div class="av">SP</div><div><h3>Skin Pantry</h3><span>@skinpantry_</span></div></a>
+    <a class="card brand" href="https://www.instagram.com/organic_traveller/" target="_blank" rel="noopener"><div class="av">OT</div><div><h3>Organic Travellers</h3><span>@organic_traveller</span></div></a>
   </div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <span class="kicker">How it works</span>
+  <span class="label">How it works</span>
   <h2>Easy as 1, 2, 3, 4.</h2>
-  <div class="steps">
-    <div class="st"><div class="num">1</div><h3>You DM me</h3><p>Tell me about your product and what you want.</p></div>
-    <div class="st"><div class="num">2</div><h3>I pitch ideas</h3><p>Hooks and scripts for you to approve.</p></div>
-    <div class="st"><div class="num">3</div><h3>I create</h3><p>Shot, edited, captioned — done.</p></div>
-    <div class="st"><div class="num">4</div><h3>You post</h3><p>Ready-to-use files + one free revision.</p></div>
+  <div class="grid g4" style="margin-top:24px">
+    <div class="card"><span class="num">01</span><h3>You DM me</h3><p>Tell me about your product and what you want.</p></div>
+    <div class="card"><span class="num">02</span><h3>I pitch ideas</h3><p>Hooks and scripts for you to approve.</p></div>
+    <div class="card"><span class="num">03</span><h3>I create</h3><p>Shot, edited, captioned. Done.</p></div>
+    <div class="card"><span class="num">04</span><h3>You post</h3><p>Ready-to-use files + one free revision.</p></div>
   </div>
-  <div class="reach">
-    <p>Ready to start? Reach me wherever is easiest 👇</p>
+  <div class="card reach">
+    <p>Ready to start? Reach me wherever is easiest.</p>
     <div class="cta">
-      <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27d%20love%20to%20collab%20on%20UGC%20content." class="btn" target="_blank" rel="noopener">💬 WhatsApp me</a>
-      <a href="mailto:support@jugaar.media?subject=UGC%20collab" class="btn w">✉️ Email me</a>
-      <a href="#" id="insta-dm" class="btn w" target="_blank" rel="noopener" hidden>📩 Insta DM</a>
+      <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27d%20love%20to%20collab%20on%20UGC%20content." class="btn sm" target="_blank" rel="noopener">WhatsApp me</a>
+      <a href="mailto:support@jugaar.media?subject=UGC%20collab" class="btn sm o">Email me</a>
+      <a href="#" id="insta-dm" class="btn sm o" target="_blank" rel="noopener" hidden>Insta DM</a>
     </div>
   </div>
 </div></section>
 
-
 <section id="portfolio"><div class="wrap">
-  <span class="kicker">Portfolio</span>
-  <h2>See my work 🎬</h2>
+  <span class="label">Portfolio</span>
+  <h2>See my work</h2>
+  <p class="sub">A few recent reels.</p>
   <div class="reels" id="reels"></div>
 </div></section>
 
 <section id="for-creators"><div class="wrap">
-  <div class="part">🎀 For creators</div>
-  <span class="kicker">Grow with me</span>
-  <h2>Two ways I can help you 🌱</h2>
-  <div class="offers">
-    <div class="offer o-free">
-      <span class="tag">FREE</span>
-      <h3>Creator Community 💬</h3>
-      <p>My free community on Skool for UGC creators and influencers in Pakistan, plus my Instagram channel for quick updates.</p>
-      <ul>
+  <span class="label">For creators</span>
+  <h2>Two ways I can help you</h2>
+  <p class="sub">Whether you're just starting UGC or stuck on getting brand deals.</p>
+  <div class="grid g3">
+    <div class="card offer">
+      <span class="pill">FREE</span>
+      <h3>Creator community</h3>
+      <p>My free Skool community for UGC creators and influencers in Pakistan, plus my Instagram channel for quick updates.</p>
+      <ul class="ticks">
         <li>PR forms shared as soon as they open</li>
         <li>Brand collab & paid opportunities</li>
-        <li>Tips, updates and support from other creators</li>
+        <li>Tips and support from other creators</li>
       </ul>
-      <div class="cta" style="justify-content:flex-start;margin-top:auto">
-        <a href="#" id="community-link" class="btn" target="_blank" rel="noopener" hidden>Join free on Skool</a>
-        <a href="https://www.instagram.com/channel/Abaesh3R4vXAbEQb/" class="btn w" target="_blank" rel="noopener">Join my Insta channel</a>
+      <div class="cta">
+        <a href="#" id="community-link" class="btn sm" target="_blank" rel="noopener" hidden>Join free on Skool</a>
+        <a href="https://www.instagram.com/channel/Abaesh3R4vXAbEQb/" class="btn sm o" target="_blank" rel="noopener">Insta channel</a>
       </div>
     </div>
-    <div class="offer o-paid">
-      <span class="tag">PAID</span>
-      <h3>Learn with me, 1:1 ✨</h3>
-      <p>Personal guidance from someone who runs an influencer agency and creates UGC herself.</p>
-      <div class="opts">
-        <div class="opt">
-          <span class="e">🧭</span>
-          <h4>Consultation</h4>
-          <p>Struggling with your content, pricing, pitching or getting brands to reply? Book a call and we'll fix it together.</p>
-          <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27d%20like%20to%20book%20a%20consultation%20call." class="btn" target="_blank" rel="noopener">Book a consultation</a>
-        </div>
-        <div class="opt">
-          <span class="e">🎓</span>
-          <h4>1:1 UGC Class</h4>
-          <p>Paid private classes where I teach you UGC step by step: filming, hooks, editing, portfolio and landing brand deals.</p>
-          <a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27m%20interested%20in%20your%201%3A1%20UGC%20class." class="btn" target="_blank" rel="noopener">Join the class</a>
-        </div>
-      </div>
+    <div class="card offer">
+      <span class="pill">PAID</span>
+      <h3>Consultation</h3>
+      <p>Struggling with your content, pricing, pitching or getting brands to reply? Book a call and we'll fix it together.</p>
+      <ul class="ticks">
+        <li>Portfolio & profile review</li>
+        <li>Pricing and pitching help</li>
+        <li>Clear next steps</li>
+      </ul>
+      <div class="cta"><a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27d%20like%20to%20book%20a%20consultation%20call." class="btn sm" target="_blank" rel="noopener">Book a consultation</a></div>
+    </div>
+    <div class="card offer">
+      <span class="pill">PAID</span>
+      <h3>1:1 UGC class</h3>
+      <p>Private classes where I teach you UGC step by step, from your first video to your first brand deal.</p>
+      <ul class="ticks">
+        <li>Filming & lighting at home</li>
+        <li>Hooks, scripts & editing</li>
+        <li>Building a portfolio & landing brands</li>
+      </ul>
+      <div class="cta"><a href="https://wa.me/923285969092?text=Hi%20Rimsha!%20I%27m%20interested%20in%20your%201%3A1%20UGC%20class." class="btn sm" target="_blank" rel="noopener">Join the class</a></div>
     </div>
   </div>
 </div></section>
 
-<section id="contact"><div class="wrap">
-  <div class="contact">
-    <h2>Wanna work together? 💌</h2>
-    <p>Drop me a message — I usually reply within a day.</p>
-    <div class="cta">
-      <a href="mailto:support@jugaar.media" class="btn">support@jugaar.media</a>
-      <a href="https://wa.me/923285969092" class="btn">WhatsApp me</a>
-    </div>
-    <div class="socials"><a href="https://www.instagram.com/channel/Abaesh3R4vXAbEQb/" target="_blank" rel="noopener">Insta channel</a><a href="https://www.instagram.com/ugc_byrimsha/" target="_blank" rel="noopener">Instagram</a><a href="#">TikTok</a><a href="https://jugaar.media">jugaar.media</a></div>
+<section id="contact" class="contact"><div class="wrap">
+  <span class="label">Contact</span>
+  <h2>Wanna work together?</h2>
+  <p class="sub">Drop me a message. I usually reply within a day.</p>
+  <div class="cta">
+    <a href="https://wa.me/923285969092" class="btn" target="_blank" rel="noopener">WhatsApp me</a>
+    <a href="mailto:support@jugaar.media" class="btn o">support@jugaar.media</a>
   </div>
+  <div class="socials"><a href="https://www.instagram.com/ugc_byrimsha/" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/channel/Abaesh3R4vXAbEQb/" target="_blank" rel="noopener">Insta channel</a><a href="https://jugaar.media">jugaar.media</a></div>
 </div></section>
 
-<footer>made with 💛 by UGC by Rimsha · 2026</footer>
+<footer>UGC by Rimsha · 2026</footer>
 <script>
-  // ── Portfolio: paste Instagram reel links here, one per line ──
+  // ── Portfolio: Instagram reel links ──
   const REELS = [
-    { label: "📦 Unboxing",      url: "https://www.instagram.com/reel/DdwU0bhMwW6/" },
-    { label: "💬 Review",        url: "https://www.instagram.com/reel/DbgElwqsijJ/" },
-    { label: "📸 Product shoot", url: "https://www.instagram.com/reel/DQQ449MDPHN/" },
-    { label: "✨ Aesthetic",     url: "https://www.instagram.com/reel/DXEgxaYDOW6/" },
+    { label: "Unboxing",      url: "https://www.instagram.com/reel/DdwU0bhMwW6/" },
+    { label: "Review",        url: "https://www.instagram.com/reel/DbgElwqsijJ/" },
+    { label: "Product shoot", url: "https://www.instagram.com/reel/DQQ449MDPHN/" },
+    { label: "Aesthetic",     url: "https://www.instagram.com/reel/DXEgxaYDOW6/" },
   ];
-  // ── Free community: paste your Skool community link here ──
+  // ── Free community: Skool link ──
   const COMMUNITY_LINK = "https://www.skool.com/rimshas-content-diary-7971/about";
+  // ── Insta DM: Instagram username (without @) ──
+  const INSTA_HANDLE = "ugc_byrimsha";
 
   if (COMMUNITY_LINK) { const c = document.getElementById("community-link"); c.href = COMMUNITY_LINK; c.hidden = false; }
-  const box = document.getElementById("reels");
-  if (REELS.length) {
-    box.classList.add("has");
-    box.innerHTML = REELS.map(r => `<div class="reel"><span class="rlabel">${r.label}</span><blockquote class="instagram-media" data-instgrm-permalink="${r.url}" data-instgrm-version="14"><a href="${r.url}">View on Instagram</a></blockquote></div>`).join("");
-    const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc);
-  } else {
-    box.innerHTML = [1,2,3].map(() => `<div class="reel ph"><div><b>🎬</b>Reel coming soon</div></div>`).join("");
-  }
-
-  // ── Insta DM: put your Instagram username here (without @) ──
-  const INSTA_HANDLE = "ugc_byrimsha";
   if (INSTA_HANDLE) { const d = document.getElementById("insta-dm"); d.href = "https://ig.me/m/" + INSTA_HANDLE; d.hidden = false; }
 
-  // ── Scroll reveal ──
-  const groups = ["section .kicker","section h2",".part",".about .blob",".about p",".chips",".split>*",".bento>*",".brands>*",".steps>*",".reach",".reels>*",".offers>*",".opt",".contact"];
-  document.querySelectorAll(groups.join(",")).forEach(el => {
+  const box = document.getElementById("reels");
+  if (REELS.length) {
+    box.innerHTML = REELS.map(r => `<div class="reel"><span class="rlabel">${r.label}</span><blockquote class="instagram-media" data-instgrm-permalink="${r.url}" data-instgrm-version="14"><a href="${r.url}">View on Instagram</a></blockquote></div>`).join("");
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc);
+  }
+
+  // ── Nav border on scroll ──
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), {passive: true});
+
+  // ── Subtle scroll reveal ──
+  const sel = "section .label, section h2, section .sub, .about p, .facts, .grid>*, .ugc>*, .vs>*, .reach, .reels>*";
+  document.querySelectorAll(sel).forEach(el => {
     el.classList.add("rv");
-    const sibs = [...el.parentElement.children].filter(x => x.matches(groups.join(",")));
-    el.style.setProperty("--d", (Math.max(0, sibs.indexOf(el)) * 0.09) + "s");
+    const sibs = [...el.parentElement.children].filter(x => x.matches(sel));
+    el.style.setProperty("--d", (Math.max(0, sibs.indexOf(el)) * 0.06) + "s");
   });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12, rootMargin: "0px 0px -40px 0px"});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .1, rootMargin: "0px 0px -30px 0px"});
   document.querySelectorAll(".rv").forEach(el => io.observe(el));
 </script>
 </body>
