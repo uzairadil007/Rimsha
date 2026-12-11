@@ -109,6 +109,10 @@
   .reel{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;overflow:hidden}
   .reel .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
   .reel blockquote>a{display:block;padding:50px 20px;text-align:center;font-weight:500;color:var(--coral)}
+  .dots{display:none;justify-content:center;gap:8px;margin-top:14px}
+  .dots button{width:8px;height:8px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;padding:0;cursor:pointer;transition:width .2s,background .2s}
+  .dots button.on{width:22px;background:var(--coral)}
+  .swipe{display:none;font-size:13px;color:var(--mute);margin:-18px 0 16px}
   .rlabel{display:block;padding:10px 16px;border-bottom:1.5px solid var(--ink);font-weight:700;font-size:14px;background:var(--butter)}
   .reel:nth-child(2) .rlabel{background:var(--mint)}.reel:nth-child(3) .rlabel{background:var(--pink)}.reel:nth-child(4) .rlabel{background:var(--lilac)}
 
@@ -152,7 +156,11 @@
     .hero-pic{max-width:270px}
     .t1,.t3{left:-8%}.t2{right:-8%}
     section{padding:48px 0}
-    .reels{grid-template-columns:1fr;max-width:400px;margin:0 auto}
+    .reels{display:flex;max-width:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -22px;padding:4px 22px 8px;scroll-padding:0 22px}
+    .reels::-webkit-scrollbar{display:none}
+    .reel{flex:0 0 82%;scroll-snap-align:start}
+    .dots{display:flex}
+    .swipe{display:block}
     .about{gap:10px}
   }
   @media(max-width:480px){.g4,.vs{grid-template-columns:1fr}}
@@ -186,9 +194,9 @@
     <h2>Part creator, part agency nerd.</h2>
   </div>
   <div>
-    <p>I'm Rimsha. I run Jugaar Media, a creative and influencer marketing agency, plus a fitness agency that manages coaches all over Pakistan.</p>
+    <p>I'm Rimsha. I'm a UGC creator and I run Jugaar Media, a creative and influencer marketing agency.</p>
     <p>So I know what brands need: content that looks effortless on camera but is planned to hit your goals behind the scenes.</p>
-    <div class="facts"><span><b>50+</b> coaches managed</span><span><b>2</b> agencies</span><span>Islamabad · Karachi · Lahore</span></div>
+    <div class="facts"><span>UGC creator</span><span>Founder, <b>Jugaar Media</b></span><span>Based in Pakistan</span></div>
   </div>
 </div></section>
 
@@ -290,7 +298,9 @@
   <span class="label">Portfolio</span>
   <h2>See my work</h2>
   <p class="sub">A few recent reels.</p>
+  <p class="swipe">Swipe to see more →</p>
   <div class="reels" id="reels"></div>
+  <div class="dots" id="dots"></div>
 </div></section>
 
 <section id="for-creators"><div class="wrap">
@@ -368,6 +378,16 @@
   const box = document.getElementById("reels");
   if (REELS.length) {
     box.innerHTML = REELS.map(r => `<div class="reel"><span class="rlabel">${r.label}</span><blockquote class="instagram-media" data-instgrm-permalink="${r.url}" data-instgrm-version="14"><a href="${r.url}">View on Instagram</a></blockquote></div>`).join("");
+    const dots = document.getElementById("dots");
+    dots.innerHTML = REELS.map((r, i) => `<button aria-label="Show reel ${i + 1}"${i ? "" : ' class="on"'}></button>`).join("");
+    const cards = () => [...box.children];
+    dots.querySelectorAll("button").forEach((d, i) => d.onclick = () => box.scrollTo({left: cards()[i].offsetLeft - box.offsetLeft - 22, behavior: "smooth"}));
+    box.addEventListener("scroll", () => {
+      const mid = box.scrollLeft + box.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      cards().forEach((c, i) => { const d = Math.abs(c.offsetLeft - box.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      dots.querySelectorAll("button").forEach((d, i) => d.classList.toggle("on", i === best));
+    }, {passive: true});
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc);
   }
 
